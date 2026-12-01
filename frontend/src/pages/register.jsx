@@ -14,14 +14,18 @@
         console.log(data);
 
     try {
-        const response = await API.post("/api/users/register", data);
+        const response = await API.post("/users/register", data);
+        console.log("Backend response:", response.data);
 
         if (response.data.success === true) {
             alert("Registration successful");
-            navigate("/",{state:data});
-        }
+            navigate("/");
+        }else{
+                console.log(response.data)
+            }
     } catch (error) {
         console.log(error);
+        alert(error.response?.data?.message || "Registration failed");
     }
 };
         return (

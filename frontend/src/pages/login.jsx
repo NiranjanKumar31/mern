@@ -1,73 +1,60 @@
+import API from "../components/formschema/api";
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
+function Login() {
 
-function App() {
- // const [email, setEmail] = useState("....")
-  // const [pass, setPass] = useState("")
+    const navigate = useNavigate();
 
-   const location=useLocation();
-
-
-  const[logindata,setlogindata]=useState({
-    email:"",
-    password:""
-  })
-  
-  function HandleChange(e){
-    e.preventDefault()
-    setlogindata({
-      ...logindata,
-      [e.target.name]: e.target.value
+    const [logindata, setFormdata] = useState({
+        email: "",
+        password: ""
     })
-  }
 
-  const navigate=useNavigate();
-
-
-
-  function print(){
-    console.log("printing inside the print function")
-    console.log(email,pass)
-  }
-  const e = (event) => {
-    event.preventDefault()
-    const regdata=location.state;
-
-    console.log("regdata",regdata.name)
-    if(logindata.email===regdata.email && logindata.password===regdata.password){
-      alert("Login successful")
-        navigate("/dashboard",{state:logindata})
-    }else{
-      alert("registration failed")
+    function handleChange(e) {
+        setFormdata({
+            ...logindata,
+            [e.target.name]: e.target.value
+        })
     }
 
-    
-  }
-  return (
-        
-        <div>
-            {/*<h6 className="text-blue-500">Cr7</h6>
-            <input type='email' required placeholder='enter your email' value={email} onChange={(e)=>{setEmail(e.target.value)}}/>
-            <br></br>
-            <input type='password' required placeholder='enter your password' value={pass} onChange={(e)=>{setPass(e.target.value)}}/>
-            <br></br>
-            <button type='button' className="text-green-500" onClick={()=>console.log(email,pass)}>Submit</button>
-            <br></br>
-            <button type='button' className="text-green-500" onClick={()=>print()}>Submit</button> 
-            */}
-            
-        
-    
-        <form onSubmit={e}>
-            <input type='email' required placeholder='enter your email' name='email' onChange={HandleChange}/>
-            <br></br>
-            <input type='password' required placeholder='enter your password' name='password' onChange={HandleChange}/>
-            <br></br>
-            <button type='submit' className="text-green-500">Submit</button>
-        </form>
-      </div>
+    const handlesubmit = async (event) => {
+        event.preventDefault();
+
+        try {
+            const response = await API.post("/users/login", logindata);
+
+            if (response.data.success === true) {
+                alert("Login Success");
+
+                navigate("/dashboard", {
+                    state: response.data.user
+                });
+            }
+        }
+        catch (error) {
+            alert(error.response?.data?.message || "Login Failed");
+            console.log(error);
+        }
+    }
+
+    return (
+        <div className="min-h-screen bg-green-100 flex justify-center items-center">
+            <form onSubmit={handlesubmit} className="bg-white w-96 p-8 rounded-lg shadow-lg">
+
+                <h1 className="text-2xl font-bold text-center mb-6">Login Page</h1>
+
+                <label className="block font-medium mb-2">Email</label>
+                <input className="w-full border p-2 rounded mb-4 outline-none focus:border-blue-500" type="email" placeholder="Enter email" name="email" onChange={handleChange} />
+
+                <label className="block font-medium mb-2">Password</label>
+                <input className="w-full border p-2 rounded mb-5 outline-none focus:border-blue-500" type="password" placeholder="Enter password" name="password" onChange={handleChange} />
+
+                <button type="submit" className="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Login</button>
+
+            </form>
+        </div>
     )
 }
 
-export default App
+export default Login;
