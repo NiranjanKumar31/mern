@@ -1,6 +1,10 @@
 const User = require("../models/user")
 const bcrypt = require("bcrypt")
 //registerUser() : New user register pannum.
+const jwt=require("jsonwebtoken")
+const dotenv = require("dotenv")
+dotenv.config()
+
 const registerUser = async (req, res) => {
     try {
         const { name, email, password, age } = req.body
@@ -87,10 +91,21 @@ const loginuser = async (req, res) => {
                 message: "Password is wrong"
             });
         }
+        
+        const token= jwt.sign({
+            id:user_id,
+            role:"user"
+        },
+        process.env.JWT_SECRET,{
+            expiresIn:process.env.JWT_SECRET
+    }
+
+        )
 
         return res.status(200).json({
             success: true,
             message: "Login success",
+            token: token,
             data: {
                 id: user._id,
                 name: user.name,
