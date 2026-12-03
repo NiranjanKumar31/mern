@@ -25,6 +25,7 @@ function Login() {
             const response = await API.post("/users/login", logindata);
 
             if (response.data.success === true) {
+                localStorage.setItem("token", response.data.token)
                 alert("Login Success");
 
                 navigate("/dashboard", {
@@ -33,8 +34,7 @@ function Login() {
             }
         }
         catch (error) {
-            alert(error.response?.data?.message || "Login Failed");
-            console.log(error);
+            console.log(error.response.data);
         }
     }
 
