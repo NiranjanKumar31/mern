@@ -14,7 +14,7 @@
         console.log(data);
 
     try {
-        const response = await API.post("/users/register", data);
+        const response = await API.post("/api/users/register", data);
         console.log("Backend response:", response.data);
 
         if (response.data.success === true) {

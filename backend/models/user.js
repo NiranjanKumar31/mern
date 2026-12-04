@@ -23,7 +23,12 @@ const userSchema = new mongoose.Schema({
         type: Number,
         required: [true, "Age is required"],
         min: [18, "Age must be minimum 18"]
-    }
-})
+    },
 
-module.exports = mongoose.model("User", userSchema)
+    role: {
+        type:String,
+        default:"user"
+    }
+});
+
+module.exports = mongoose.model("User", userSchema);

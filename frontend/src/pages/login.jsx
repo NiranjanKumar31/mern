@@ -1,6 +1,7 @@
-import API from "../components/formschema/api";
+import API from "../components/api";
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { jwtDecode } from "jwt-decode";
 
 function Login() {
 
@@ -22,23 +23,33 @@ function Login() {
         event.preventDefault();
 
         try {
-            const response = await API.post("/users/login", logindata);
+            const response = await API.post("/api/users/login", logindata);
 
             if (response.data.success === true) {
                 localStorage.setItem("token", response.data.token)
-                alert("Login Success");
+                const decode = jwtDecode(response.data.token)
+                console.log(decode)
 
-                navigate("/dashboard", {
-                    state: response.data.user
-                });
+                if (decode.role == "admin") {
+                    alert("Login Success");
+                    navigate("/adminlayout/admindashboard", { state: response.data.data })
+                } else {
+                    alert("login success")
+                    navigate("/dashboard", {
+                        state: response.data.data
+                    });
+                }
             }
         }
         catch (error) {
-            console.log(error.response.data);
+            alert(error.response?.data?.message || "Login Failed");
+
+            console.log("Status Code:", error.response?.status);
+            console.log("Backend Response:", error.response?.data);
         }
     }
 
-    return (  
+    return (
         <div className="min-h-screen bg-green-100 flex justify-center items-center">
             <form onSubmit={handlesubmit} className="bg-white w-96 p-8 rounded-lg shadow-lg">
 
