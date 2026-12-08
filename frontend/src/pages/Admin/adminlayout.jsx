@@ -1,20 +1,24 @@
+
 import { Link, Outlet } from "react-router-dom";
 
 function Adminlayout() {
+
     return (
         <>
             <nav>
-                <Link to="/admin/admindashboard">
+
+                <Link to="admindashboard">
                     Admin Dashboard
                 </Link>
 
-                <Link to="/admin/settings">
+                <Link to="adminsettings">
                     Settings
                 </Link>
 
-                <Link to="/admin/userdetails">
+                <Link to="userdetails">
                     User Details
                 </Link>
+
             </nav>
 
             <Outlet />

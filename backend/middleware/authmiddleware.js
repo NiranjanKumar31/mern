@@ -12,7 +12,7 @@ const authmiddleware = async (req, res, next) => {
         return res.status(400).json({
             success: false,
             message: "Access denied, Token required"
-        });
+        })
     }
 
     const token = authheader.split(" ")[1]
@@ -47,10 +47,10 @@ const authmiddleware = async (req, res, next) => {
         }
         return res.status(500).json({
             success: false,
-            message: "Authentication failed"
+            message: error.message
         })
     }
 
 }
 
-module.exports = authmiddleware 
+module.exports = authmiddleware
