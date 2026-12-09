@@ -18,7 +18,7 @@ connectDB();
 
 const allowedorigins = [
     "http://localhost:5173",
-    "mern-navy-ten.vercel.app"
+    "https://mern-navy-ten.vercel.app"
 ];
 
 const corsoption = {
