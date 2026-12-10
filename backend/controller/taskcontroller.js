@@ -1,5 +1,5 @@
 
-const Task = require("../models/tasks");
+const Task = require("../models/task");
 
 // Get all tasks
 const getTasks = async (req, res) => {
