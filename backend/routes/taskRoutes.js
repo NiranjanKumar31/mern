@@ -10,7 +10,7 @@ const {
     updateTask,
     updateStatus,
     deleteTask
-} = require("../controller/taskcontroller");
+} = require("../controller/taskController");
 
 router.get("/", authmiddleware, getTasks);
 
