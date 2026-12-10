@@ -17,27 +17,30 @@ const app = express();
 
 connectDB();
 
-
-const allowedOrigins = [
+const allowedorigins = [
     "http://localhost:5173",
     "https://mern-navy-ten.vercel.app"
 ];
 
-const corsOptions = {
-    origin: function (origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
+const corsoption = {
+    origin: function(origin, callback) {
+        if (!origin) {
+            return callback(null, true);
+        }
+
+        if (allowedorigins.includes(origin)) {
             callback(null, true);
         } else {
             callback(new Error("Not allowed by CORS"));
         }
     },
-    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-    optionsSuccessStatus: 204
+
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+
+    allowedHeaders: ["Content-Type", "Authorization"]
 };
 
-app.use(cors(corsOptions));
-
+app.use(cors(corsoption));
 app.use(express.json());
 
 app.use("/api/users", limiter, userRoutes);
